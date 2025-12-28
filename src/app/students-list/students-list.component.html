@@ -1,0 +1,27 @@
+<div class="container">
+  <div class="students-list">
+    <ul class="list-group">
+      <br>
+      <li *ngFor="let student of students" class="list-group-item">
+        <div class="row">
+          <h3 class="col-3">{{ student.name }}</h3>
+          <div class="col-2">
+            <button class="btn btn-info" (click)="editStudent(student)">edit student</button>
+          </div>
+          <div class="col-2">
+            <button class="btn btn-danger" (click)="deleteStudent(student.id)">delete student</button>
+          </div>
+        </div>
+      </li>
+      <br>
+    </ul>
+  </div>
+  <br>
+  <button (click)="addNewStudent()" class="btn btn-primary">Add New Student</button>
+  <br><br>
+  <div *ngIf="selectedStudent">
+    <app-student-details [student]="selectedStudent" [isNew]="isNewStudent"
+      (onSaveNewStudent)="handleSaveNewStudent($event)"></app-student-details>
+  </div>
+  <br>
+</div>

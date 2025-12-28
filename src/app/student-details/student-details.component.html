@@ -1,0 +1,25 @@
+<div class="card" *ngIf="student" style="padding: 20px; margin-top: 20px;">
+    <h2>{{ isNew ? 'Add New Student' : student.name + "'s Details" }}</h2>
+
+    <input *ngIf="isNew" [(ngModel)]="student.name" placeholder="Enter student name" class="form-control mb-2" />
+
+    <p *ngIf="!isNew"><strong>Address:</strong> {{ student.address }}</p>
+    <input *ngIf="isNew" [(ngModel)]="student.address" placeholder="Enter student address" class="form-control mb-2" />
+
+    <p *ngIf="!isNew"><strong>Phone:</strong> {{ student.phone }}</p>
+    <input *ngIf="isNew" [(ngModel)]="student.phone" placeholder="Enter student phone" class="form-control mb-2" />
+
+    <p *ngIf="!isNew"><strong>Status:</strong> {{ student.isActive ? 'Active' : 'Inactive' }}</p>
+    <select *ngIf="isNew" [(ngModel)]="student.isActive" class="form-control mb-2">
+        <option [ngValue]="true">Active</option>
+        <option [ngValue]="false">Inactive</option>
+    </select>
+
+    <p *ngIf="!isNew"><strong>Grades:</strong> {{ student.grades?.join(', ') }}</p>
+    <input *ngIf="isNew" [(ngModel)]="gradesInput" placeholder="Enter grades separated by commas"
+        class="form-control mb-2" />
+
+    <p *ngIf="!student.isActive && !isNew"><strong>Departure Date:</strong> {{ student.departDate | date:'longDate' }}</p>
+
+    <button *ngIf="isNew" (click)="saveNewStudent()" class="btn btn-success">Save Student</button>
+</div>
