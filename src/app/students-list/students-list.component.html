@@ -1,10 +1,20 @@
 <div class="container">
-  <div class="students-list">
+
+  <div *ngIf="isLoading">
+    Loading...
+  </div>
+
+  <div class="students-list" *ngIf="!isLoading">
     <ul class="list-group">
       <br>
-      <li *ngFor="let student of students" class="list-group-item">
+      <li *ngFor="let student of students" class="list-group-item"
+        [ngClass]="{'list-group-item-secondary': !student.isActive}"
+        [class.list-group-item-success]="student.grades && average(student.grades) > 90">
         <div class="row">
-          <h3 class="col-3">{{ student.name }}</h3>
+          <h5 class="col-2">{{ student.name }}</h5>
+          <h5 class="col-2">{{ student.phone }}</h5>
+          <h5 class="col-2">{{ student.program }}</h5>
+          <h5 class="col-2">Absence Days: {{ getTotalAbsenceDays(student) }}</h5>
           <div class="col-2">
             <button class="btn btn-info" (click)="editStudent(student)">edit student</button>
           </div>
@@ -19,9 +29,35 @@
   <br>
   <button (click)="addNewStudent()" class="btn btn-primary">Add New Student</button>
   <br><br>
+
+  <!-- Success Message -->
+  <div *ngIf="savedStudent" class="alert alert-success mt-3">
+    <h5>Student saved successfully ✔</h5>
+    <ul>
+      <li><strong>Name:</strong> {{ savedStudent?.name }}</li>
+      <li><strong>Address:</strong> {{ savedStudent?.address }}</li>
+      <li><strong>Phone:</strong> {{ savedStudent?.phone }}</li>
+      <li><strong>Program:</strong> {{ savedStudent?.program }}</li>
+      <li><strong>Academic Year:</strong> {{ savedStudent?.academicYear }}</li>
+      <li><strong>Grades:</strong> {{ savedStudent?.grades?.join(', ') }}</li>
+      <li><strong>Absences:</strong>
+        <span *ngIf="savedStudent?.absences?.length; else noAbsences">
+          <ul>
+            <li *ngFor="let absence of savedStudent?.absences">
+              From {{ absence.startDate | date:'shortDate' }} for {{ absence.daysCount }} days
+            </li>
+          </ul>
+        </span>
+        <ng-template #noAbsences>No absences recorded</ng-template>
+    </ul>
+  </div>
+
+  <!-- Student Details or Form Component -->
   <div *ngIf="selectedStudent">
-    <app-student-details [student]="selectedStudent" [isNew]="isNewStudent"
-      (onSaveNewStudent)="handleSaveNewStudent($event)"></app-student-details>
+    <!-- <app-student-details [student]="selectedStudent" [isNew]="isNewStudent"
+      (onSaveNewStudent)="handleSaveNewStudent($event)"></app-student-details> -->
+    <app-student-details-form [student]="selectedStudent" [totalAbsences]="getTotalAbsenceDays(selectedStudent)"
+      (onSaveStudent)="handleSaveStudent($event)"></app-student-details-form>
   </div>
   <br>
 </div>

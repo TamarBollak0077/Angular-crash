@@ -1,0 +1,142 @@
+<div class="card" *ngIf="student else noStudent">
+    <div class="card-body">
+
+        <form [formGroup]="studentForm">
+
+            <!-- Name -->
+            <div class="form-group">
+                <label>Student Name:</label>
+                <input type="text" class="form-control" formControlName="name">
+
+                <ng-container *ngIf="studentForm.controls['name'].errors && studentForm.controls['name'].touched">
+                    <div class="alert alert-danger" *ngIf="studentForm.controls['name'].errors['required']">
+                        Name is required
+                    </div>
+                    <div class="alert alert-danger" *ngIf="studentForm.controls['name'].errors['minlength']">
+                        Minimum 2 characters
+                    </div>
+                    <div class="alert alert-danger" *ngIf="studentForm.controls['name'].errors['maxlength']">
+                        Maximum 50 characters
+                    </div>
+                </ng-container>
+            </div>
+            <br>
+
+            <!-- Address -->
+            <div class="form-group">
+                <label>Address:</label>
+                <input type="text" class="form-control" formControlName="address">
+            </div>
+            <br>
+
+
+            <!-- Phone -->
+            <div class="form-group">
+                <label>Phone:</label>
+                <input type="text" class="form-control" formControlName="phone">
+
+                <ng-container *ngIf="studentForm.controls['phone'].errors && studentForm.controls['phone'].touched">
+                    <div class="alert alert-danger" *ngIf="studentForm.controls['phone'].errors['required']">
+                        Phone is required
+                    </div>
+                    <div class="alert alert-danger" *ngIf="studentForm.controls['phone'].errors['pattern']">
+                        Phone must be in the format XXX-XXXX
+                    </div>
+                </ng-container>
+            </div>
+            <br>
+
+            <!-- Program -->
+            <div class="form-group">
+                <label>Study Program:</label>
+                <select class="form-control" formControlName="program">
+                    <option *ngFor="let p of programsList" [value]="p">
+                        {{ p }}
+                    </option>
+                </select>
+
+                <ng-container *ngIf="studentForm.controls['program'].errors && studentForm.controls['program'].touched">
+                    <div class="alert alert-danger" *ngIf="studentForm.controls['program'].errors['required']">
+                        Program is required
+                    </div>
+                </ng-container>
+            </div>
+            <br>
+
+            <!-- Academic Year -->
+            <div class="form-group">
+                <label>Academic Year:</label><br>
+                <input type="radio" [value]="academicYearType.First" name="academicYear" formControlName="academicYear">
+                First<br>
+
+                <input type="radio" [value]="academicYearType.Second" name="academicYear"
+                    formControlName="academicYear"> Second<br>
+
+                <input type="radio" [value]="academicYearType.Third" name="academicYear" formControlName="academicYear">
+                Third
+
+                <ng-container
+                    *ngIf="studentForm.controls['academicYear'].errors && studentForm.controls['academicYear'].touched">
+                    <div class="alert alert-danger" *ngIf="studentForm.controls['academicYear'].errors['required']">
+                        Academic Year is required
+                    </div>
+                </ng-container>
+            </div>
+            <br>
+
+
+            <!-- Switch by year -->
+            <div [ngSwitch]="studentForm.controls['academicYear'].value" style="color: red;">
+                <div *ngSwitchCase="academicYearType.First">
+                    Study days: 5
+                </div>
+                <div *ngSwitchCase="academicYearType.Second">
+                    Study days: 5
+                </div>
+                <div *ngSwitchCase="academicYearType.Third">
+                    Study days: 3
+                </div>
+            </div>
+            <br>
+
+
+            <!-- Grades -->
+            <div class="form-group">
+                <label>Grades:</label>
+                <input type="text" class="form-control" formControlName="grades" placeholder="Comma separated">
+            </div>
+            <br>
+
+            <div class="alert alert-info">
+                Total Absence Days: {{ totalAbsences }}
+            </div>
+
+            <!-- Absence Details -->
+            <div class="form-group">
+                <label>Absence Start Date:</label>
+                <input type="date" class="form-control" formControlName="absenceStartDate">
+            </div>
+            <br>
+
+            <!-- Absence Days Count -->
+            <div class="form-group">
+                <label>Absence Days Count:</label>
+                <input type="number" class="form-control" formControlName="absenceDaysCount">
+            </div>
+            <br>
+
+
+            <button class="btn btn-primary" (click)="saveStudent()" [disabled]="!studentForm.valid">
+                Save
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+<ng-template #noStudent>
+    <div class="card">
+        No Student To Display
+    </div>
+</ng-template>

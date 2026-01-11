@@ -17,7 +17,7 @@
 
     <p *ngIf="!isNew"><strong>Grades:</strong> {{ student.grades?.join(', ') }}</p>
     <input *ngIf="isNew" [(ngModel)]="gradesInput" placeholder="Enter grades separated by commas"
-        class="form-control mb-2" />
+        class="form-control mb-2" />    
 
     <p *ngIf="!student.isActive && !isNew"><strong>Departure Date:</strong> {{ student.departDate | date:'longDate' }}</p>
 
